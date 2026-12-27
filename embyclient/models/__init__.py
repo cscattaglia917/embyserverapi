@@ -2,7 +2,7 @@
 
 # flake8: noqa
 """
-    Emby Server REST API
+    Emby Server REST API (BETA)
 """
 
 from __future__ import absolute_import

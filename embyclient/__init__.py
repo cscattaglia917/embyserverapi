@@ -3,7 +3,7 @@
 # flake8: noqa
 
 """
-    Emby Server REST API
+    Emby Server REST API (BETA)
 """
 
 from __future__ import absolute_import
@@ -423,5 +423,5 @@ from embyclient.models.virtual_folder_info import VirtualFolderInfo
 from embyclient.models.wake_on_lan_info import WakeOnLanInfo
 
 # --- embyclient package version metadata ---
-__version__ = "4.10.2.0"
-__emby_sdk_ref__ = "4.10.2.0"
+__version__ = "4.11.0.1b0"
+__emby_sdk_ref__ = "4.11.0.1-Beta"

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "EmbyServerAPI"
-version = "4.10.2.0"
-description = "Python REST API client for Emby Media Server (packaged from MediaBrowser/Emby.SDK 4.10.2.0)"
+version = "4.11.0.1b0"
+description = "Python REST API client for Emby Media Server (packaged from MediaBrowser/Emby.SDK 4.11.0.1-Beta)"
 readme = "README.md"
 requires-python = ">=3.8"
 keywords = ["emby", "rest", "api", "client", "media", "server"]

@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    Emby Server REST API
+    Emby Server REST API (BETA)
 """
 
 import pprint
