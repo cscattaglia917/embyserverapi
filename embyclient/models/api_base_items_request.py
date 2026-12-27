@@ -22,14 +22,8 @@ class ApiBaseItemsRequest(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'is_special_episode': 'bool',
         'is4_k': 'bool',
-        'min_date_created': 'datetime',
-        'max_date_created': 'datetime',
         'enable_total_record_count': 'bool',
-        'match_any_word': 'bool',
-        'is_duplicate': 'bool',
-        'name': 'str',
         'recording_keyword': 'str',
         'recording_keyword_type': 'LiveTvKeywordType',
         'random_seed': 'int',
@@ -37,10 +31,8 @@ class ApiBaseItemsRequest(object):
         'collection_ids': 'str',
         'tag_ids': 'str',
         'exclude_tag_ids': 'str',
-        'item_person_types': 'list[PersonType]',
         'exclude_artist_ids': 'str',
         'album_artist_ids': 'str',
-        'composer_artist_ids': 'str',
         'contributing_artist_ids': 'str',
         'album_ids': 'str',
         'outer_ids': 'str',
@@ -49,7 +41,6 @@ class ApiBaseItemsRequest(object):
         'subtitle_languages': 'str',
         'can_edit_items': 'bool',
         'group_items_into': 'LibraryItemLinkType',
-        'is_standalone_special': 'bool',
         'min_width': 'int',
         'min_height': 'int',
         'max_width': 'int',
@@ -57,20 +48,12 @@ class ApiBaseItemsRequest(object):
         'group_programs_by_series': 'bool',
         'air_days': 'list[DayOfWeek]',
         'is_airing': 'bool',
-        'has_aired': 'bool',
-        'collection_types': 'str',
-        'exclude_sources': 'list[str]'
+        'has_aired': 'bool'
     }
 
     attribute_map = {
-        'is_special_episode': 'IsSpecialEpisode',
         'is4_k': 'Is4K',
-        'min_date_created': 'MinDateCreated',
-        'max_date_created': 'MaxDateCreated',
         'enable_total_record_count': 'EnableTotalRecordCount',
-        'match_any_word': 'MatchAnyWord',
-        'is_duplicate': 'IsDuplicate',
-        'name': 'Name',
         'recording_keyword': 'RecordingKeyword',
         'recording_keyword_type': 'RecordingKeywordType',
         'random_seed': 'RandomSeed',
@@ -78,10 +61,8 @@ class ApiBaseItemsRequest(object):
         'collection_ids': 'CollectionIds',
         'tag_ids': 'TagIds',
         'exclude_tag_ids': 'ExcludeTagIds',
-        'item_person_types': 'ItemPersonTypes',
         'exclude_artist_ids': 'ExcludeArtistIds',
         'album_artist_ids': 'AlbumArtistIds',
-        'composer_artist_ids': 'ComposerArtistIds',
         'contributing_artist_ids': 'ContributingArtistIds',
         'album_ids': 'AlbumIds',
         'outer_ids': 'OuterIds',
@@ -90,7 +71,6 @@ class ApiBaseItemsRequest(object):
         'subtitle_languages': 'SubtitleLanguages',
         'can_edit_items': 'CanEditItems',
         'group_items_into': 'GroupItemsInto',
-        'is_standalone_special': 'IsStandaloneSpecial',
         'min_width': 'MinWidth',
         'min_height': 'MinHeight',
         'max_width': 'MaxWidth',
@@ -98,21 +78,13 @@ class ApiBaseItemsRequest(object):
         'group_programs_by_series': 'GroupProgramsBySeries',
         'air_days': 'AirDays',
         'is_airing': 'IsAiring',
-        'has_aired': 'HasAired',
-        'collection_types': 'CollectionTypes',
-        'exclude_sources': 'ExcludeSources'
+        'has_aired': 'HasAired'
     }
 
-    def __init__(self, is_special_episode=None, is4_k=None, min_date_created=None, max_date_created=None, enable_total_record_count=None, match_any_word=None, is_duplicate=None, name=None, recording_keyword=None, recording_keyword_type=None, random_seed=None, genre_ids=None, collection_ids=None, tag_ids=None, exclude_tag_ids=None, item_person_types=None, exclude_artist_ids=None, album_artist_ids=None, composer_artist_ids=None, contributing_artist_ids=None, album_ids=None, outer_ids=None, list_item_ids=None, audio_languages=None, subtitle_languages=None, can_edit_items=None, group_items_into=None, is_standalone_special=None, min_width=None, min_height=None, max_width=None, max_height=None, group_programs_by_series=None, air_days=None, is_airing=None, has_aired=None, collection_types=None, exclude_sources=None):  # noqa: E501
+    def __init__(self, is4_k=None, enable_total_record_count=None, recording_keyword=None, recording_keyword_type=None, random_seed=None, genre_ids=None, collection_ids=None, tag_ids=None, exclude_tag_ids=None, exclude_artist_ids=None, album_artist_ids=None, contributing_artist_ids=None, album_ids=None, outer_ids=None, list_item_ids=None, audio_languages=None, subtitle_languages=None, can_edit_items=None, group_items_into=None, min_width=None, min_height=None, max_width=None, max_height=None, group_programs_by_series=None, air_days=None, is_airing=None, has_aired=None):  # noqa: E501
         """ApiBaseItemsRequest - a model defined in Swagger"""  # noqa: E501
-        self._is_special_episode = None
         self._is4_k = None
-        self._min_date_created = None
-        self._max_date_created = None
         self._enable_total_record_count = None
-        self._match_any_word = None
-        self._is_duplicate = None
-        self._name = None
         self._recording_keyword = None
         self._recording_keyword_type = None
         self._random_seed = None
@@ -120,10 +92,8 @@ class ApiBaseItemsRequest(object):
         self._collection_ids = None
         self._tag_ids = None
         self._exclude_tag_ids = None
-        self._item_person_types = None
         self._exclude_artist_ids = None
         self._album_artist_ids = None
-        self._composer_artist_ids = None
         self._contributing_artist_ids = None
         self._album_ids = None
         self._outer_ids = None
@@ -132,7 +102,6 @@ class ApiBaseItemsRequest(object):
         self._subtitle_languages = None
         self._can_edit_items = None
         self._group_items_into = None
-        self._is_standalone_special = None
         self._min_width = None
         self._min_height = None
         self._max_width = None
@@ -141,25 +110,11 @@ class ApiBaseItemsRequest(object):
         self._air_days = None
         self._is_airing = None
         self._has_aired = None
-        self._collection_types = None
-        self._exclude_sources = None
         self.discriminator = None
-        if is_special_episode is not None:
-            self.is_special_episode = is_special_episode
         if is4_k is not None:
             self.is4_k = is4_k
-        if min_date_created is not None:
-            self.min_date_created = min_date_created
-        if max_date_created is not None:
-            self.max_date_created = max_date_created
         if enable_total_record_count is not None:
             self.enable_total_record_count = enable_total_record_count
-        if match_any_word is not None:
-            self.match_any_word = match_any_word
-        if is_duplicate is not None:
-            self.is_duplicate = is_duplicate
-        if name is not None:
-            self.name = name
         if recording_keyword is not None:
             self.recording_keyword = recording_keyword
         if recording_keyword_type is not None:
@@ -174,14 +129,10 @@ class ApiBaseItemsRequest(object):
             self.tag_ids = tag_ids
         if exclude_tag_ids is not None:
             self.exclude_tag_ids = exclude_tag_ids
-        if item_person_types is not None:
-            self.item_person_types = item_person_types
         if exclude_artist_ids is not None:
             self.exclude_artist_ids = exclude_artist_ids
         if album_artist_ids is not None:
             self.album_artist_ids = album_artist_ids
-        if composer_artist_ids is not None:
-            self.composer_artist_ids = composer_artist_ids
         if contributing_artist_ids is not None:
             self.contributing_artist_ids = contributing_artist_ids
         if album_ids is not None:
@@ -198,8 +149,6 @@ class ApiBaseItemsRequest(object):
             self.can_edit_items = can_edit_items
         if group_items_into is not None:
             self.group_items_into = group_items_into
-        if is_standalone_special is not None:
-            self.is_standalone_special = is_standalone_special
         if min_width is not None:
             self.min_width = min_width
         if min_height is not None:
@@ -216,31 +165,6 @@ class ApiBaseItemsRequest(object):
             self.is_airing = is_airing
         if has_aired is not None:
             self.has_aired = has_aired
-        if collection_types is not None:
-            self.collection_types = collection_types
-        if exclude_sources is not None:
-            self.exclude_sources = exclude_sources
-
-    @property
-    def is_special_episode(self):
-        """Gets the is_special_episode of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The is_special_episode of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_special_episode
-
-    @is_special_episode.setter
-    def is_special_episode(self, is_special_episode):
-        """Sets the is_special_episode of this ApiBaseItemsRequest.
-
-
-        :param is_special_episode: The is_special_episode of this ApiBaseItemsRequest.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_special_episode = is_special_episode
 
     @property
     def is4_k(self):
@@ -264,48 +188,6 @@ class ApiBaseItemsRequest(object):
         self._is4_k = is4_k
 
     @property
-    def min_date_created(self):
-        """Gets the min_date_created of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The min_date_created of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._min_date_created
-
-    @min_date_created.setter
-    def min_date_created(self, min_date_created):
-        """Sets the min_date_created of this ApiBaseItemsRequest.
-
-
-        :param min_date_created: The min_date_created of this ApiBaseItemsRequest.  # noqa: E501
-        :type: datetime
-        """
-
-        self._min_date_created = min_date_created
-
-    @property
-    def max_date_created(self):
-        """Gets the max_date_created of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The max_date_created of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._max_date_created
-
-    @max_date_created.setter
-    def max_date_created(self, max_date_created):
-        """Sets the max_date_created of this ApiBaseItemsRequest.
-
-
-        :param max_date_created: The max_date_created of this ApiBaseItemsRequest.  # noqa: E501
-        :type: datetime
-        """
-
-        self._max_date_created = max_date_created
-
-    @property
     def enable_total_record_count(self):
         """Gets the enable_total_record_count of this ApiBaseItemsRequest.  # noqa: E501
 
@@ -325,69 +207,6 @@ class ApiBaseItemsRequest(object):
         """
 
         self._enable_total_record_count = enable_total_record_count
-
-    @property
-    def match_any_word(self):
-        """Gets the match_any_word of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The match_any_word of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: bool
-        """
-        return self._match_any_word
-
-    @match_any_word.setter
-    def match_any_word(self, match_any_word):
-        """Sets the match_any_word of this ApiBaseItemsRequest.
-
-
-        :param match_any_word: The match_any_word of this ApiBaseItemsRequest.  # noqa: E501
-        :type: bool
-        """
-
-        self._match_any_word = match_any_word
-
-    @property
-    def is_duplicate(self):
-        """Gets the is_duplicate of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The is_duplicate of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_duplicate
-
-    @is_duplicate.setter
-    def is_duplicate(self, is_duplicate):
-        """Sets the is_duplicate of this ApiBaseItemsRequest.
-
-
-        :param is_duplicate: The is_duplicate of this ApiBaseItemsRequest.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_duplicate = is_duplicate
-
-    @property
-    def name(self):
-        """Gets the name of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The name of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this ApiBaseItemsRequest.
-
-
-        :param name: The name of this ApiBaseItemsRequest.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
 
     @property
     def recording_keyword(self):
@@ -537,27 +356,6 @@ class ApiBaseItemsRequest(object):
         self._exclude_tag_ids = exclude_tag_ids
 
     @property
-    def item_person_types(self):
-        """Gets the item_person_types of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The item_person_types of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: list[PersonType]
-        """
-        return self._item_person_types
-
-    @item_person_types.setter
-    def item_person_types(self, item_person_types):
-        """Sets the item_person_types of this ApiBaseItemsRequest.
-
-
-        :param item_person_types: The item_person_types of this ApiBaseItemsRequest.  # noqa: E501
-        :type: list[PersonType]
-        """
-
-        self._item_person_types = item_person_types
-
-    @property
     def exclude_artist_ids(self):
         """Gets the exclude_artist_ids of this ApiBaseItemsRequest.  # noqa: E501
 
@@ -598,27 +396,6 @@ class ApiBaseItemsRequest(object):
         """
 
         self._album_artist_ids = album_artist_ids
-
-    @property
-    def composer_artist_ids(self):
-        """Gets the composer_artist_ids of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The composer_artist_ids of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: str
-        """
-        return self._composer_artist_ids
-
-    @composer_artist_ids.setter
-    def composer_artist_ids(self, composer_artist_ids):
-        """Sets the composer_artist_ids of this ApiBaseItemsRequest.
-
-
-        :param composer_artist_ids: The composer_artist_ids of this ApiBaseItemsRequest.  # noqa: E501
-        :type: str
-        """
-
-        self._composer_artist_ids = composer_artist_ids
 
     @property
     def contributing_artist_ids(self):
@@ -789,27 +566,6 @@ class ApiBaseItemsRequest(object):
         self._group_items_into = group_items_into
 
     @property
-    def is_standalone_special(self):
-        """Gets the is_standalone_special of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The is_standalone_special of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_standalone_special
-
-    @is_standalone_special.setter
-    def is_standalone_special(self, is_standalone_special):
-        """Sets the is_standalone_special of this ApiBaseItemsRequest.
-
-
-        :param is_standalone_special: The is_standalone_special of this ApiBaseItemsRequest.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_standalone_special = is_standalone_special
-
-    @property
     def min_width(self):
         """Gets the min_width of this ApiBaseItemsRequest.  # noqa: E501
 
@@ -976,48 +732,6 @@ class ApiBaseItemsRequest(object):
         """
 
         self._has_aired = has_aired
-
-    @property
-    def collection_types(self):
-        """Gets the collection_types of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The collection_types of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: str
-        """
-        return self._collection_types
-
-    @collection_types.setter
-    def collection_types(self, collection_types):
-        """Sets the collection_types of this ApiBaseItemsRequest.
-
-
-        :param collection_types: The collection_types of this ApiBaseItemsRequest.  # noqa: E501
-        :type: str
-        """
-
-        self._collection_types = collection_types
-
-    @property
-    def exclude_sources(self):
-        """Gets the exclude_sources of this ApiBaseItemsRequest.  # noqa: E501
-
-
-        :return: The exclude_sources of this ApiBaseItemsRequest.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._exclude_sources
-
-    @exclude_sources.setter
-    def exclude_sources(self, exclude_sources):
-        """Sets the exclude_sources of this ApiBaseItemsRequest.
-
-
-        :param exclude_sources: The exclude_sources of this ApiBaseItemsRequest.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._exclude_sources = exclude_sources
 
     def to_dict(self):
         """Returns the model properties as a dict"""

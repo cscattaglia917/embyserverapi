@@ -20,7 +20,6 @@ from embyclient.api.codec_parameter_service_api import CodecParameterServiceApi
 from embyclient.api.collection_service_api import CollectionServiceApi
 from embyclient.api.configuration_service_api import ConfigurationServiceApi
 from embyclient.api.connect_service_api import ConnectServiceApi
-from embyclient.api.content_service_api import ContentServiceApi
 from embyclient.api.device_service_api import DeviceServiceApi
 from embyclient.api.display_preferences_service_api import DisplayPreferencesServiceApi
 from embyclient.api.dlna_server_service_api import DlnaServerServiceApi
@@ -52,7 +51,6 @@ from embyclient.api.notifications_service_api import NotificationsServiceApi
 from embyclient.api.official_rating_service_api import OfficialRatingServiceApi
 from embyclient.api.open_api_service_api import OpenApiServiceApi
 from embyclient.api.package_service_api import PackageServiceApi
-from embyclient.api.party_service_api import PartyServiceApi
 from embyclient.api.persons_service_api import PersonsServiceApi
 from embyclient.api.playlist_service_api import PlaylistServiceApi
 from embyclient.api.playstate_service_api import PlaystateServiceApi
@@ -88,7 +86,6 @@ from embyclient.models.actions_postback_action import ActionsPostbackAction
 from embyclient.models.activity_log_entry import ActivityLogEntry
 from embyclient.models.album_info import AlbumInfo
 from embyclient.models.all_theme_media_result import AllThemeMediaResult
-from embyclient.models.api_add_admin_notification import ApiAddAdminNotification
 from embyclient.models.api_available_recording_options import ApiAvailableRecordingOptions
 from embyclient.models.api_base_items_request import ApiBaseItemsRequest
 from embyclient.models.api_configuration_page_info import ApiConfigurationPageInfo
@@ -108,7 +105,6 @@ from embyclient.models.authenticate_user_by_name import AuthenticateUserByName
 from embyclient.models.authentication_authentication_result import AuthenticationAuthenticationResult
 from embyclient.models.base_item_dto import BaseItemDto
 from embyclient.models.base_item_person import BaseItemPerson
-from embyclient.models.base_refresh_request import BaseRefreshRequest
 from embyclient.models.bit_rate import BitRate
 from embyclient.models.book_info import BookInfo
 from embyclient.models.branding_branding_options import BrandingBrandingOptions
@@ -133,7 +129,6 @@ from embyclient.models.connect_connect_authentication_exchange_result import Con
 from embyclient.models.connect_user_link_result import ConnectUserLinkResult
 from embyclient.models.connect_user_link_type import ConnectUserLinkType
 from embyclient.models.container_profile import ContainerProfile
-from embyclient.models.content_section import ContentSection
 from embyclient.models.create_user_by_name import CreateUserByName
 from embyclient.models.day_of_week import DayOfWeek
 from embyclient.models.default_directory_browser_info import DefaultDirectoryBrowserInfo
@@ -158,8 +153,6 @@ from embyclient.models.editors_editor_base import EditorsEditorBase
 from embyclient.models.editors_editor_button_item import EditorsEditorButtonItem
 from embyclient.models.editors_editor_root import EditorsEditorRoot
 from embyclient.models.encoding_context import EncodingContext
-from embyclient.models.entities_item_image_info import EntitiesItemImageInfo
-from embyclient.models.entities_user import EntitiesUser
 from embyclient.models.enums_ui_command_type import EnumsUICommandType
 from embyclient.models.enums_ui_view_type import EnumsUIViewType
 from embyclient.models.extended_video_sub_types import ExtendedVideoSubTypes
@@ -186,7 +179,6 @@ from embyclient.models.image_option import ImageOption
 from embyclient.models.image_provider_info import ImageProviderInfo
 from embyclient.models.image_saving_convention import ImageSavingConvention
 from embyclient.models.image_type import ImageType
-from embyclient.models.images_base_download_remote_image import ImagesBaseDownloadRemoteImage
 from embyclient.models.installation_info import InstallationInfo
 from embyclient.models.item_counts import ItemCounts
 from embyclient.models.item_file_info import ItemFileInfo
@@ -197,21 +189,20 @@ from embyclient.models.library_add_media_path import LibraryAddMediaPath
 from embyclient.models.library_add_virtual_folder import LibraryAddVirtualFolder
 from embyclient.models.library_delete_info import LibraryDeleteInfo
 from embyclient.models.library_item_link_type import LibraryItemLinkType
+from embyclient.models.library_library_option_info import LibraryLibraryOptionInfo
+from embyclient.models.library_library_options_result import LibraryLibraryOptionsResult
+from embyclient.models.library_library_type_options import LibraryLibraryTypeOptions
 from embyclient.models.library_media_folder import LibraryMediaFolder
 from embyclient.models.library_media_update_info import LibraryMediaUpdateInfo
-from embyclient.models.library_option_info import LibraryOptionInfo
 from embyclient.models.library_options import LibraryOptions
-from embyclient.models.library_options_result import LibraryOptionsResult
 from embyclient.models.library_post_updated_media import LibraryPostUpdatedMedia
 from embyclient.models.library_remove_media_path import LibraryRemoveMediaPath
 from embyclient.models.library_remove_virtual_folder import LibraryRemoveVirtualFolder
 from embyclient.models.library_rename_virtual_folder import LibraryRenameVirtualFolder
 from embyclient.models.library_sub_folder import LibrarySubFolder
-from embyclient.models.library_type_options import LibraryTypeOptions
 from embyclient.models.library_update_library_options import LibraryUpdateLibraryOptions
 from embyclient.models.library_update_media_path import LibraryUpdateMediaPath
 from embyclient.models.library_user_copy_options import LibraryUserCopyOptions
-from embyclient.models.linked_item_info import LinkedItemInfo
 from embyclient.models.live_stream_request import LiveStreamRequest
 from embyclient.models.live_stream_response import LiveStreamResponse
 from embyclient.models.live_tv_channel_type import LiveTvChannelType
@@ -257,7 +248,6 @@ from embyclient.models.net_end_point_info import NetEndPointInfo
 from embyclient.models.net_sockets_address_family import NetSocketsAddressFamily
 from embyclient.models.notification_category_info import NotificationCategoryInfo
 from embyclient.models.notification_type_info import NotificationTypeInfo
-from embyclient.models.notifications_notification_level import NotificationsNotificationLevel
 from embyclient.models.operating_system import OperatingSystem
 from embyclient.models.package_info import PackageInfo
 from embyclient.models.package_target_system import PackageTargetSystem
@@ -279,7 +269,6 @@ from embyclient.models.playback_progress_info import PlaybackProgressInfo
 from embyclient.models.playback_start_info import PlaybackStartInfo
 from embyclient.models.playback_stop_info import PlaybackStopInfo
 from embyclient.models.player_state_info import PlayerStateInfo
-from embyclient.models.playlists_add_to_playlist_info import PlaylistsAddToPlaylistInfo
 from embyclient.models.playlists_add_to_playlist_result import PlaylistsAddToPlaylistResult
 from embyclient.models.playlists_playlist_creation_result import PlaylistsPlaylistCreationResult
 from embyclient.models.playstate_command import PlaystateCommand
@@ -337,17 +326,13 @@ from embyclient.models.response_profile import ResponseProfile
 from embyclient.models.roku_metadata_api_thumbnail_info import RokuMetadataApiThumbnailInfo
 from embyclient.models.roku_metadata_api_thumbnail_set_info import RokuMetadataApiThumbnailSetInfo
 from embyclient.models.run_ui_command import RunUICommand
-from embyclient.models.scroll_direction import ScrollDirection
 from embyclient.models.secondary_frameworks import SecondaryFrameworks
 from embyclient.models.segment_skip_mode import SegmentSkipMode
 from embyclient.models.series_display_order import SeriesDisplayOrder
 from embyclient.models.series_info import SeriesInfo
 from embyclient.models.server_configuration import ServerConfiguration
-from embyclient.models.session_party_info import SessionPartyInfo
-from embyclient.models.session_party_info_result import SessionPartyInfoResult
 from embyclient.models.session_session_info import SessionSessionInfo
 from embyclient.models.session_user_info import SessionUserInfo
-from embyclient.models.sleep_timer_mode import SleepTimerMode
 from embyclient.models.song_info import SongInfo
 from embyclient.models.sort_order import SortOrder
 from embyclient.models.subtitle_delivery_method import SubtitleDeliveryMethod
@@ -378,7 +363,6 @@ from embyclient.models.task_info import TaskInfo
 from embyclient.models.task_result import TaskResult
 from embyclient.models.task_state import TaskState
 from embyclient.models.task_trigger_info import TaskTriggerInfo
-from embyclient.models.text_section_info import TextSectionInfo
 from embyclient.models.theme_media_result import ThemeMediaResult
 from embyclient.models.trailer_info import TrailerInfo
 from embyclient.models.transcode_reason import TranscodeReason
@@ -418,5 +402,5 @@ from embyclient.models.virtual_folder_info import VirtualFolderInfo
 from embyclient.models.wake_on_lan_info import WakeOnLanInfo
 
 # --- embyclient package version metadata ---
-__version__ = "4.9.1.90"
-__emby_sdk_ref__ = "4.9.1.90"
+__version__ = "4.8.11.0"
+__emby_sdk_ref__ = "4.8.11.0"

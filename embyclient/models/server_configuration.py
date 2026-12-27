@@ -22,7 +22,7 @@ class ServerConfiguration(object):
                             and the value is json key in definition.
     """
     swagger_types = {
-        'enable_upn_p': 'bool',
+        'enable_u_pn_p': 'bool',
         'public_port': 'int',
         'public_https_port': 'int',
         'http_server_port_number': 'int',
@@ -34,7 +34,6 @@ class ServerConfiguration(object):
         'auto_run_web_app': 'bool',
         'enable_remote_access': 'bool',
         'log_all_query_times': 'bool',
-        'disable_outgoing_ipv6': 'bool',
         'enable_case_sensitive_item_ids': 'bool',
         'metadata_path': 'str',
         'metadata_network_path': 'str',
@@ -72,9 +71,6 @@ class ServerConfiguration(object):
         'enable_people_letter_sub_folders': 'bool',
         'optimize_database_on_shutdown': 'bool',
         'database_analysis_limit': 'int',
-        'max_library_db_connections': 'int',
-        'max_auth_db_connections': 'int',
-        'max_other_db_connections': 'int',
         'disable_async_io': 'bool',
         'migrated_to_user_item_shares8': 'bool',
         'migrated_library_options_to_db': 'bool',
@@ -82,8 +78,6 @@ class ServerConfiguration(object):
         'enable_saved_metadata_for_people': 'bool',
         'tv_channels_refreshed': 'bool',
         'proxy_header_mode': 'ProxyHeaderMode',
-        'is_in_maintenance_mode': 'bool',
-        'maintenance_mode_message': 'str',
         'enable_debug_level_logging': 'bool',
         'revert_debug_logging': 'str',
         'enable_auto_update': 'bool',
@@ -94,7 +88,7 @@ class ServerConfiguration(object):
     }
 
     attribute_map = {
-        'enable_upn_p': 'EnableUPnP',
+        'enable_u_pn_p': 'EnableUPnP',
         'public_port': 'PublicPort',
         'public_https_port': 'PublicHttpsPort',
         'http_server_port_number': 'HttpServerPortNumber',
@@ -106,7 +100,6 @@ class ServerConfiguration(object):
         'auto_run_web_app': 'AutoRunWebApp',
         'enable_remote_access': 'EnableRemoteAccess',
         'log_all_query_times': 'LogAllQueryTimes',
-        'disable_outgoing_ipv6': 'DisableOutgoingIPv6',
         'enable_case_sensitive_item_ids': 'EnableCaseSensitiveItemIds',
         'metadata_path': 'MetadataPath',
         'metadata_network_path': 'MetadataNetworkPath',
@@ -144,9 +137,6 @@ class ServerConfiguration(object):
         'enable_people_letter_sub_folders': 'EnablePeopleLetterSubFolders',
         'optimize_database_on_shutdown': 'OptimizeDatabaseOnShutdown',
         'database_analysis_limit': 'DatabaseAnalysisLimit',
-        'max_library_db_connections': 'MaxLibraryDbConnections',
-        'max_auth_db_connections': 'MaxAuthDbConnections',
-        'max_other_db_connections': 'MaxOtherDbConnections',
         'disable_async_io': 'DisableAsyncIO',
         'migrated_to_user_item_shares8': 'MigratedToUserItemShares8',
         'migrated_library_options_to_db': 'MigratedLibraryOptionsToDb',
@@ -154,8 +144,6 @@ class ServerConfiguration(object):
         'enable_saved_metadata_for_people': 'EnableSavedMetadataForPeople',
         'tv_channels_refreshed': 'TvChannelsRefreshed',
         'proxy_header_mode': 'ProxyHeaderMode',
-        'is_in_maintenance_mode': 'IsInMaintenanceMode',
-        'maintenance_mode_message': 'MaintenanceModeMessage',
         'enable_debug_level_logging': 'EnableDebugLevelLogging',
         'revert_debug_logging': 'RevertDebugLogging',
         'enable_auto_update': 'EnableAutoUpdate',
@@ -165,9 +153,9 @@ class ServerConfiguration(object):
         'cache_path': 'CachePath'
     }
 
-    def __init__(self, enable_upn_p=None, public_port=None, public_https_port=None, http_server_port_number=None, https_port_number=None, enable_https=None, certificate_path=None, certificate_password=None, is_port_authorized=None, auto_run_web_app=None, enable_remote_access=None, log_all_query_times=None, disable_outgoing_ipv6=None, enable_case_sensitive_item_ids=None, metadata_path=None, metadata_network_path=None, preferred_metadata_language=None, metadata_country_code=None, sort_remove_words=None, library_monitor_delay_seconds=None, enable_dashboard_response_caching=None, dashboard_source_path=None, image_saving_convention=None, enable_automatic_restart=None, server_name=None, preferred_detected_remote_address_family=None, wan_ddns=None, ui_culture=None, remote_client_bitrate_limit=None, local_network_subnets=None, local_network_addresses=None, enable_external_content_in_suggestions=None, require_https=None, is_behind_proxy=None, remote_ip_filter=None, is_remote_ip_filter_blacklist=None, image_extraction_timeout_ms=None, path_substitutions=None, uninstalled_plugins=None, collapse_video_folders=None, enable_original_track_titles=None, vacuum_database_on_startup=None, simultaneous_stream_limit=None, database_cache_size_mb=None, enable_sq_lite_mmio=None, playlists_upgraded_to_m3_u=None, image_extractor_upgraded1=None, enable_people_letter_sub_folders=None, optimize_database_on_shutdown=None, database_analysis_limit=None, max_library_db_connections=None, max_auth_db_connections=None, max_other_db_connections=None, disable_async_io=None, migrated_to_user_item_shares8=None, migrated_library_options_to_db=None, allow_legacy_local_network_password=None, enable_saved_metadata_for_people=None, tv_channels_refreshed=None, proxy_header_mode=None, is_in_maintenance_mode=None, maintenance_mode_message=None, enable_debug_level_logging=None, revert_debug_logging=None, enable_auto_update=None, log_file_retention_days=None, run_at_startup=None, is_startup_wizard_completed=None, cache_path=None):  # noqa: E501
+    def __init__(self, enable_u_pn_p=None, public_port=None, public_https_port=None, http_server_port_number=None, https_port_number=None, enable_https=None, certificate_path=None, certificate_password=None, is_port_authorized=None, auto_run_web_app=None, enable_remote_access=None, log_all_query_times=None, enable_case_sensitive_item_ids=None, metadata_path=None, metadata_network_path=None, preferred_metadata_language=None, metadata_country_code=None, sort_remove_words=None, library_monitor_delay_seconds=None, enable_dashboard_response_caching=None, dashboard_source_path=None, image_saving_convention=None, enable_automatic_restart=None, server_name=None, preferred_detected_remote_address_family=None, wan_ddns=None, ui_culture=None, remote_client_bitrate_limit=None, local_network_subnets=None, local_network_addresses=None, enable_external_content_in_suggestions=None, require_https=None, is_behind_proxy=None, remote_ip_filter=None, is_remote_ip_filter_blacklist=None, image_extraction_timeout_ms=None, path_substitutions=None, uninstalled_plugins=None, collapse_video_folders=None, enable_original_track_titles=None, vacuum_database_on_startup=None, simultaneous_stream_limit=None, database_cache_size_mb=None, enable_sq_lite_mmio=None, playlists_upgraded_to_m3_u=None, image_extractor_upgraded1=None, enable_people_letter_sub_folders=None, optimize_database_on_shutdown=None, database_analysis_limit=None, disable_async_io=None, migrated_to_user_item_shares8=None, migrated_library_options_to_db=None, allow_legacy_local_network_password=None, enable_saved_metadata_for_people=None, tv_channels_refreshed=None, proxy_header_mode=None, enable_debug_level_logging=None, revert_debug_logging=None, enable_auto_update=None, log_file_retention_days=None, run_at_startup=None, is_startup_wizard_completed=None, cache_path=None):  # noqa: E501
         """ServerConfiguration - a model defined in Swagger"""  # noqa: E501
-        self._enable_upn_p = None
+        self._enable_u_pn_p = None
         self._public_port = None
         self._public_https_port = None
         self._http_server_port_number = None
@@ -179,7 +167,6 @@ class ServerConfiguration(object):
         self._auto_run_web_app = None
         self._enable_remote_access = None
         self._log_all_query_times = None
-        self._disable_outgoing_ipv6 = None
         self._enable_case_sensitive_item_ids = None
         self._metadata_path = None
         self._metadata_network_path = None
@@ -217,9 +204,6 @@ class ServerConfiguration(object):
         self._enable_people_letter_sub_folders = None
         self._optimize_database_on_shutdown = None
         self._database_analysis_limit = None
-        self._max_library_db_connections = None
-        self._max_auth_db_connections = None
-        self._max_other_db_connections = None
         self._disable_async_io = None
         self._migrated_to_user_item_shares8 = None
         self._migrated_library_options_to_db = None
@@ -227,8 +211,6 @@ class ServerConfiguration(object):
         self._enable_saved_metadata_for_people = None
         self._tv_channels_refreshed = None
         self._proxy_header_mode = None
-        self._is_in_maintenance_mode = None
-        self._maintenance_mode_message = None
         self._enable_debug_level_logging = None
         self._revert_debug_logging = None
         self._enable_auto_update = None
@@ -237,8 +219,8 @@ class ServerConfiguration(object):
         self._is_startup_wizard_completed = None
         self._cache_path = None
         self.discriminator = None
-        if enable_upn_p is not None:
-            self.enable_upn_p = enable_upn_p
+        if enable_u_pn_p is not None:
+            self.enable_u_pn_p = enable_u_pn_p
         if public_port is not None:
             self.public_port = public_port
         if public_https_port is not None:
@@ -261,8 +243,6 @@ class ServerConfiguration(object):
             self.enable_remote_access = enable_remote_access
         if log_all_query_times is not None:
             self.log_all_query_times = log_all_query_times
-        if disable_outgoing_ipv6 is not None:
-            self.disable_outgoing_ipv6 = disable_outgoing_ipv6
         if enable_case_sensitive_item_ids is not None:
             self.enable_case_sensitive_item_ids = enable_case_sensitive_item_ids
         if metadata_path is not None:
@@ -337,12 +317,6 @@ class ServerConfiguration(object):
             self.optimize_database_on_shutdown = optimize_database_on_shutdown
         if database_analysis_limit is not None:
             self.database_analysis_limit = database_analysis_limit
-        if max_library_db_connections is not None:
-            self.max_library_db_connections = max_library_db_connections
-        if max_auth_db_connections is not None:
-            self.max_auth_db_connections = max_auth_db_connections
-        if max_other_db_connections is not None:
-            self.max_other_db_connections = max_other_db_connections
         if disable_async_io is not None:
             self.disable_async_io = disable_async_io
         if migrated_to_user_item_shares8 is not None:
@@ -357,10 +331,6 @@ class ServerConfiguration(object):
             self.tv_channels_refreshed = tv_channels_refreshed
         if proxy_header_mode is not None:
             self.proxy_header_mode = proxy_header_mode
-        if is_in_maintenance_mode is not None:
-            self.is_in_maintenance_mode = is_in_maintenance_mode
-        if maintenance_mode_message is not None:
-            self.maintenance_mode_message = maintenance_mode_message
         if enable_debug_level_logging is not None:
             self.enable_debug_level_logging = enable_debug_level_logging
         if revert_debug_logging is not None:
@@ -377,27 +347,27 @@ class ServerConfiguration(object):
             self.cache_path = cache_path
 
     @property
-    def enable_upn_p(self):
-        """Gets the enable_upn_p of this ServerConfiguration.  # noqa: E501
+    def enable_u_pn_p(self):
+        """Gets the enable_u_pn_p of this ServerConfiguration.  # noqa: E501
 
         A value indicating whether \\[enable u pn p\\].  # noqa: E501
 
-        :return: The enable_upn_p of this ServerConfiguration.  # noqa: E501
+        :return: The enable_u_pn_p of this ServerConfiguration.  # noqa: E501
         :rtype: bool
         """
-        return self._enable_upn_p
+        return self._enable_u_pn_p
 
-    @enable_upn_p.setter
-    def enable_upn_p(self, enable_upn_p):
-        """Sets the enable_upn_p of this ServerConfiguration.
+    @enable_u_pn_p.setter
+    def enable_u_pn_p(self, enable_u_pn_p):
+        """Sets the enable_u_pn_p of this ServerConfiguration.
 
         A value indicating whether \\[enable u pn p\\].  # noqa: E501
 
-        :param enable_upn_p: The enable_upn_p of this ServerConfiguration.  # noqa: E501
+        :param enable_u_pn_p: The enable_u_pn_p of this ServerConfiguration.  # noqa: E501
         :type: bool
         """
 
-        self._enable_upn_p = enable_upn_p
+        self._enable_u_pn_p = enable_u_pn_p
 
     @property
     def public_port(self):
@@ -643,27 +613,6 @@ class ServerConfiguration(object):
         """
 
         self._log_all_query_times = log_all_query_times
-
-    @property
-    def disable_outgoing_ipv6(self):
-        """Gets the disable_outgoing_ipv6 of this ServerConfiguration.  # noqa: E501
-
-
-        :return: The disable_outgoing_ipv6 of this ServerConfiguration.  # noqa: E501
-        :rtype: bool
-        """
-        return self._disable_outgoing_ipv6
-
-    @disable_outgoing_ipv6.setter
-    def disable_outgoing_ipv6(self, disable_outgoing_ipv6):
-        """Sets the disable_outgoing_ipv6 of this ServerConfiguration.
-
-
-        :param disable_outgoing_ipv6: The disable_outgoing_ipv6 of this ServerConfiguration.  # noqa: E501
-        :type: bool
-        """
-
-        self._disable_outgoing_ipv6 = disable_outgoing_ipv6
 
     @property
     def enable_case_sensitive_item_ids(self):
@@ -1459,69 +1408,6 @@ class ServerConfiguration(object):
         self._database_analysis_limit = database_analysis_limit
 
     @property
-    def max_library_db_connections(self):
-        """Gets the max_library_db_connections of this ServerConfiguration.  # noqa: E501
-
-
-        :return: The max_library_db_connections of this ServerConfiguration.  # noqa: E501
-        :rtype: int
-        """
-        return self._max_library_db_connections
-
-    @max_library_db_connections.setter
-    def max_library_db_connections(self, max_library_db_connections):
-        """Sets the max_library_db_connections of this ServerConfiguration.
-
-
-        :param max_library_db_connections: The max_library_db_connections of this ServerConfiguration.  # noqa: E501
-        :type: int
-        """
-
-        self._max_library_db_connections = max_library_db_connections
-
-    @property
-    def max_auth_db_connections(self):
-        """Gets the max_auth_db_connections of this ServerConfiguration.  # noqa: E501
-
-
-        :return: The max_auth_db_connections of this ServerConfiguration.  # noqa: E501
-        :rtype: int
-        """
-        return self._max_auth_db_connections
-
-    @max_auth_db_connections.setter
-    def max_auth_db_connections(self, max_auth_db_connections):
-        """Sets the max_auth_db_connections of this ServerConfiguration.
-
-
-        :param max_auth_db_connections: The max_auth_db_connections of this ServerConfiguration.  # noqa: E501
-        :type: int
-        """
-
-        self._max_auth_db_connections = max_auth_db_connections
-
-    @property
-    def max_other_db_connections(self):
-        """Gets the max_other_db_connections of this ServerConfiguration.  # noqa: E501
-
-
-        :return: The max_other_db_connections of this ServerConfiguration.  # noqa: E501
-        :rtype: int
-        """
-        return self._max_other_db_connections
-
-    @max_other_db_connections.setter
-    def max_other_db_connections(self, max_other_db_connections):
-        """Sets the max_other_db_connections of this ServerConfiguration.
-
-
-        :param max_other_db_connections: The max_other_db_connections of this ServerConfiguration.  # noqa: E501
-        :type: int
-        """
-
-        self._max_other_db_connections = max_other_db_connections
-
-    @property
     def disable_async_io(self):
         """Gets the disable_async_io of this ServerConfiguration.  # noqa: E501
 
@@ -1667,48 +1553,6 @@ class ServerConfiguration(object):
         """
 
         self._proxy_header_mode = proxy_header_mode
-
-    @property
-    def is_in_maintenance_mode(self):
-        """Gets the is_in_maintenance_mode of this ServerConfiguration.  # noqa: E501
-
-
-        :return: The is_in_maintenance_mode of this ServerConfiguration.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_in_maintenance_mode
-
-    @is_in_maintenance_mode.setter
-    def is_in_maintenance_mode(self, is_in_maintenance_mode):
-        """Sets the is_in_maintenance_mode of this ServerConfiguration.
-
-
-        :param is_in_maintenance_mode: The is_in_maintenance_mode of this ServerConfiguration.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_in_maintenance_mode = is_in_maintenance_mode
-
-    @property
-    def maintenance_mode_message(self):
-        """Gets the maintenance_mode_message of this ServerConfiguration.  # noqa: E501
-
-
-        :return: The maintenance_mode_message of this ServerConfiguration.  # noqa: E501
-        :rtype: str
-        """
-        return self._maintenance_mode_message
-
-    @maintenance_mode_message.setter
-    def maintenance_mode_message(self, maintenance_mode_message):
-        """Sets the maintenance_mode_message of this ServerConfiguration.
-
-
-        :param maintenance_mode_message: The maintenance_mode_message of this ServerConfiguration.  # noqa: E501
-        :type: str
-        """
-
-        self._maintenance_mode_message = maintenance_mode_message
 
     @property
     def enable_debug_level_logging(self):

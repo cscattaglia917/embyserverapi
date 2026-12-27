@@ -14,7 +14,6 @@ from embyclient.api.codec_parameter_service_api import CodecParameterServiceApi
 from embyclient.api.collection_service_api import CollectionServiceApi
 from embyclient.api.configuration_service_api import ConfigurationServiceApi
 from embyclient.api.connect_service_api import ConnectServiceApi
-from embyclient.api.content_service_api import ContentServiceApi
 from embyclient.api.device_service_api import DeviceServiceApi
 from embyclient.api.display_preferences_service_api import DisplayPreferencesServiceApi
 from embyclient.api.dlna_server_service_api import DlnaServerServiceApi
@@ -46,7 +45,6 @@ from embyclient.api.notifications_service_api import NotificationsServiceApi
 from embyclient.api.official_rating_service_api import OfficialRatingServiceApi
 from embyclient.api.open_api_service_api import OpenApiServiceApi
 from embyclient.api.package_service_api import PackageServiceApi
-from embyclient.api.party_service_api import PartyServiceApi
 from embyclient.api.persons_service_api import PersonsServiceApi
 from embyclient.api.playlist_service_api import PlaylistServiceApi
 from embyclient.api.playstate_service_api import PlaystateServiceApi

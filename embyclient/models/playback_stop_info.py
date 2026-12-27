@@ -26,16 +26,16 @@ class PlaybackStopInfo(object):
         'playlist_item_id': 'str',
         'playlist_index': 'int',
         'playlist_length': 'int',
-        'session_id': 'str',
-        'is_automated': 'bool',
-        'failed': 'bool',
-        'next_media_type': 'str',
-        'play_session_id': 'str',
-        'item_id': 'str',
-        'live_stream_id': 'str',
-        'media_source_id': 'str',
         'item': 'BaseItemDto',
-        'position_ticks': 'int'
+        'item_id': 'str',
+        'session_id': 'str',
+        'media_source_id': 'str',
+        'position_ticks': 'int',
+        'live_stream_id': 'str',
+        'play_session_id': 'str',
+        'failed': 'bool',
+        'is_automated': 'bool',
+        'next_media_type': 'str'
     }
 
     attribute_map = {
@@ -43,34 +43,34 @@ class PlaybackStopInfo(object):
         'playlist_item_id': 'PlaylistItemId',
         'playlist_index': 'PlaylistIndex',
         'playlist_length': 'PlaylistLength',
-        'session_id': 'SessionId',
-        'is_automated': 'IsAutomated',
-        'failed': 'Failed',
-        'next_media_type': 'NextMediaType',
-        'play_session_id': 'PlaySessionId',
-        'item_id': 'ItemId',
-        'live_stream_id': 'LiveStreamId',
-        'media_source_id': 'MediaSourceId',
         'item': 'Item',
-        'position_ticks': 'PositionTicks'
+        'item_id': 'ItemId',
+        'session_id': 'SessionId',
+        'media_source_id': 'MediaSourceId',
+        'position_ticks': 'PositionTicks',
+        'live_stream_id': 'LiveStreamId',
+        'play_session_id': 'PlaySessionId',
+        'failed': 'Failed',
+        'is_automated': 'IsAutomated',
+        'next_media_type': 'NextMediaType'
     }
 
-    def __init__(self, now_playing_queue=None, playlist_item_id=None, playlist_index=None, playlist_length=None, session_id=None, is_automated=None, failed=None, next_media_type=None, play_session_id=None, item_id=None, live_stream_id=None, media_source_id=None, item=None, position_ticks=None):  # noqa: E501
+    def __init__(self, now_playing_queue=None, playlist_item_id=None, playlist_index=None, playlist_length=None, item=None, item_id=None, session_id=None, media_source_id=None, position_ticks=None, live_stream_id=None, play_session_id=None, failed=None, is_automated=None, next_media_type=None):  # noqa: E501
         """PlaybackStopInfo - a model defined in Swagger"""  # noqa: E501
         self._now_playing_queue = None
         self._playlist_item_id = None
         self._playlist_index = None
         self._playlist_length = None
-        self._session_id = None
-        self._is_automated = None
-        self._failed = None
-        self._next_media_type = None
-        self._play_session_id = None
-        self._item_id = None
-        self._live_stream_id = None
-        self._media_source_id = None
         self._item = None
+        self._item_id = None
+        self._session_id = None
+        self._media_source_id = None
         self._position_ticks = None
+        self._live_stream_id = None
+        self._play_session_id = None
+        self._failed = None
+        self._is_automated = None
+        self._next_media_type = None
         self.discriminator = None
         if now_playing_queue is not None:
             self.now_playing_queue = now_playing_queue
@@ -80,26 +80,26 @@ class PlaybackStopInfo(object):
             self.playlist_index = playlist_index
         if playlist_length is not None:
             self.playlist_length = playlist_length
-        if session_id is not None:
-            self.session_id = session_id
-        if is_automated is not None:
-            self.is_automated = is_automated
-        if failed is not None:
-            self.failed = failed
-        if next_media_type is not None:
-            self.next_media_type = next_media_type
-        if play_session_id is not None:
-            self.play_session_id = play_session_id
-        if item_id is not None:
-            self.item_id = item_id
-        if live_stream_id is not None:
-            self.live_stream_id = live_stream_id
-        if media_source_id is not None:
-            self.media_source_id = media_source_id
         if item is not None:
             self.item = item
+        if item_id is not None:
+            self.item_id = item_id
+        if session_id is not None:
+            self.session_id = session_id
+        if media_source_id is not None:
+            self.media_source_id = media_source_id
         if position_ticks is not None:
             self.position_ticks = position_ticks
+        if live_stream_id is not None:
+            self.live_stream_id = live_stream_id
+        if play_session_id is not None:
+            self.play_session_id = play_session_id
+        if failed is not None:
+            self.failed = failed
+        if is_automated is not None:
+            self.is_automated = is_automated
+        if next_media_type is not None:
+            self.next_media_type = next_media_type
 
     @property
     def now_playing_queue(self):
@@ -186,115 +186,25 @@ class PlaybackStopInfo(object):
         self._playlist_length = playlist_length
 
     @property
-    def session_id(self):
-        """Gets the session_id of this PlaybackStopInfo.  # noqa: E501
+    def item(self):
+        """Gets the item of this PlaybackStopInfo.  # noqa: E501
 
-        The session id.  # noqa: E501
 
-        :return: The session_id of this PlaybackStopInfo.  # noqa: E501
-        :rtype: str
+        :return: The item of this PlaybackStopInfo.  # noqa: E501
+        :rtype: BaseItemDto
         """
-        return self._session_id
+        return self._item
 
-    @session_id.setter
-    def session_id(self, session_id):
-        """Sets the session_id of this PlaybackStopInfo.
+    @item.setter
+    def item(self, item):
+        """Sets the item of this PlaybackStopInfo.
 
-        The session id.  # noqa: E501
 
-        :param session_id: The session_id of this PlaybackStopInfo.  # noqa: E501
-        :type: str
+        :param item: The item of this PlaybackStopInfo.  # noqa: E501
+        :type: BaseItemDto
         """
 
-        self._session_id = session_id
-
-    @property
-    def is_automated(self):
-        """Gets the is_automated of this PlaybackStopInfo.  # noqa: E501
-
-
-        :return: The is_automated of this PlaybackStopInfo.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_automated
-
-    @is_automated.setter
-    def is_automated(self, is_automated):
-        """Sets the is_automated of this PlaybackStopInfo.
-
-
-        :param is_automated: The is_automated of this PlaybackStopInfo.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_automated = is_automated
-
-    @property
-    def failed(self):
-        """Gets the failed of this PlaybackStopInfo.  # noqa: E501
-
-        A value indicating whether this `MediaBrowser.Model.Session.PlaybackStopInfo` is failed.  # noqa: E501
-
-        :return: The failed of this PlaybackStopInfo.  # noqa: E501
-        :rtype: bool
-        """
-        return self._failed
-
-    @failed.setter
-    def failed(self, failed):
-        """Sets the failed of this PlaybackStopInfo.
-
-        A value indicating whether this `MediaBrowser.Model.Session.PlaybackStopInfo` is failed.  # noqa: E501
-
-        :param failed: The failed of this PlaybackStopInfo.  # noqa: E501
-        :type: bool
-        """
-
-        self._failed = failed
-
-    @property
-    def next_media_type(self):
-        """Gets the next_media_type of this PlaybackStopInfo.  # noqa: E501
-
-
-        :return: The next_media_type of this PlaybackStopInfo.  # noqa: E501
-        :rtype: str
-        """
-        return self._next_media_type
-
-    @next_media_type.setter
-    def next_media_type(self, next_media_type):
-        """Sets the next_media_type of this PlaybackStopInfo.
-
-
-        :param next_media_type: The next_media_type of this PlaybackStopInfo.  # noqa: E501
-        :type: str
-        """
-
-        self._next_media_type = next_media_type
-
-    @property
-    def play_session_id(self):
-        """Gets the play_session_id of this PlaybackStopInfo.  # noqa: E501
-
-        The play session identifier.  # noqa: E501
-
-        :return: The play_session_id of this PlaybackStopInfo.  # noqa: E501
-        :rtype: str
-        """
-        return self._play_session_id
-
-    @play_session_id.setter
-    def play_session_id(self, play_session_id):
-        """Sets the play_session_id of this PlaybackStopInfo.
-
-        The play session identifier.  # noqa: E501
-
-        :param play_session_id: The play_session_id of this PlaybackStopInfo.  # noqa: E501
-        :type: str
-        """
-
-        self._play_session_id = play_session_id
+        self._item = item
 
     @property
     def item_id(self):
@@ -320,27 +230,27 @@ class PlaybackStopInfo(object):
         self._item_id = item_id
 
     @property
-    def live_stream_id(self):
-        """Gets the live_stream_id of this PlaybackStopInfo.  # noqa: E501
+    def session_id(self):
+        """Gets the session_id of this PlaybackStopInfo.  # noqa: E501
 
-        The live stream identifier.  # noqa: E501
+        The session id.  # noqa: E501
 
-        :return: The live_stream_id of this PlaybackStopInfo.  # noqa: E501
+        :return: The session_id of this PlaybackStopInfo.  # noqa: E501
         :rtype: str
         """
-        return self._live_stream_id
+        return self._session_id
 
-    @live_stream_id.setter
-    def live_stream_id(self, live_stream_id):
-        """Sets the live_stream_id of this PlaybackStopInfo.
+    @session_id.setter
+    def session_id(self, session_id):
+        """Sets the session_id of this PlaybackStopInfo.
 
-        The live stream identifier.  # noqa: E501
+        The session id.  # noqa: E501
 
-        :param live_stream_id: The live_stream_id of this PlaybackStopInfo.  # noqa: E501
+        :param session_id: The session_id of this PlaybackStopInfo.  # noqa: E501
         :type: str
         """
 
-        self._live_stream_id = live_stream_id
+        self._session_id = session_id
 
     @property
     def media_source_id(self):
@@ -366,27 +276,6 @@ class PlaybackStopInfo(object):
         self._media_source_id = media_source_id
 
     @property
-    def item(self):
-        """Gets the item of this PlaybackStopInfo.  # noqa: E501
-
-
-        :return: The item of this PlaybackStopInfo.  # noqa: E501
-        :rtype: BaseItemDto
-        """
-        return self._item
-
-    @item.setter
-    def item(self, item):
-        """Sets the item of this PlaybackStopInfo.
-
-
-        :param item: The item of this PlaybackStopInfo.  # noqa: E501
-        :type: BaseItemDto
-        """
-
-        self._item = item
-
-    @property
     def position_ticks(self):
         """Gets the position_ticks of this PlaybackStopInfo.  # noqa: E501
 
@@ -408,6 +297,117 @@ class PlaybackStopInfo(object):
         """
 
         self._position_ticks = position_ticks
+
+    @property
+    def live_stream_id(self):
+        """Gets the live_stream_id of this PlaybackStopInfo.  # noqa: E501
+
+        The live stream identifier.  # noqa: E501
+
+        :return: The live_stream_id of this PlaybackStopInfo.  # noqa: E501
+        :rtype: str
+        """
+        return self._live_stream_id
+
+    @live_stream_id.setter
+    def live_stream_id(self, live_stream_id):
+        """Sets the live_stream_id of this PlaybackStopInfo.
+
+        The live stream identifier.  # noqa: E501
+
+        :param live_stream_id: The live_stream_id of this PlaybackStopInfo.  # noqa: E501
+        :type: str
+        """
+
+        self._live_stream_id = live_stream_id
+
+    @property
+    def play_session_id(self):
+        """Gets the play_session_id of this PlaybackStopInfo.  # noqa: E501
+
+        The play session identifier.  # noqa: E501
+
+        :return: The play_session_id of this PlaybackStopInfo.  # noqa: E501
+        :rtype: str
+        """
+        return self._play_session_id
+
+    @play_session_id.setter
+    def play_session_id(self, play_session_id):
+        """Sets the play_session_id of this PlaybackStopInfo.
+
+        The play session identifier.  # noqa: E501
+
+        :param play_session_id: The play_session_id of this PlaybackStopInfo.  # noqa: E501
+        :type: str
+        """
+
+        self._play_session_id = play_session_id
+
+    @property
+    def failed(self):
+        """Gets the failed of this PlaybackStopInfo.  # noqa: E501
+
+        A value indicating whether this `MediaBrowser.Model.Session.PlaybackStopInfo` is failed.  # noqa: E501
+
+        :return: The failed of this PlaybackStopInfo.  # noqa: E501
+        :rtype: bool
+        """
+        return self._failed
+
+    @failed.setter
+    def failed(self, failed):
+        """Sets the failed of this PlaybackStopInfo.
+
+        A value indicating whether this `MediaBrowser.Model.Session.PlaybackStopInfo` is failed.  # noqa: E501
+
+        :param failed: The failed of this PlaybackStopInfo.  # noqa: E501
+        :type: bool
+        """
+
+        self._failed = failed
+
+    @property
+    def is_automated(self):
+        """Gets the is_automated of this PlaybackStopInfo.  # noqa: E501
+
+
+        :return: The is_automated of this PlaybackStopInfo.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_automated
+
+    @is_automated.setter
+    def is_automated(self, is_automated):
+        """Sets the is_automated of this PlaybackStopInfo.
+
+
+        :param is_automated: The is_automated of this PlaybackStopInfo.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_automated = is_automated
+
+    @property
+    def next_media_type(self):
+        """Gets the next_media_type of this PlaybackStopInfo.  # noqa: E501
+
+
+        :return: The next_media_type of this PlaybackStopInfo.  # noqa: E501
+        :rtype: str
+        """
+        return self._next_media_type
+
+    @next_media_type.setter
+    def next_media_type(self, next_media_type):
+        """Sets the next_media_type of this PlaybackStopInfo.
+
+
+        :param next_media_type: The next_media_type of this PlaybackStopInfo.  # noqa: E501
+        :type: str
+        """
+
+        self._next_media_type = next_media_type
 
     def to_dict(self):
         """Returns the model properties as a dict"""
