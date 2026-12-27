@@ -66,6 +66,8 @@ except ApiException as e:
 
 ## Building & Releasing Newer Emby Versions (4.9.x, 4.10.x, Beta)
 
+For full instructions on releasing new versions, backfilling older versions, shipping beta/wrapper-fix releases, and troubleshooting, see **[MAINTAINING.md](MAINTAINING.md)**.
+
 ### Locally (One Command)
 ```bash
 # Fetch, patch, test, and build a wheel for any MediaBrowser/Emby.SDK tag:

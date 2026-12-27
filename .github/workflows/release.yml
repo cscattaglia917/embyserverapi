@@ -14,6 +14,11 @@ on:
         description: "Optional post-release revision number for wrapper-only fixes (leave blank normally)"
         required: false
         type: string
+      commit_to_branch:
+        description: "Commit updated files to the branch (uncheck when backfilling older versions or releasing betas)"
+        required: true
+        default: true
+        type: boolean
       publish_release:
         description: "Commit, tag, and publish a GitHub Release with wheel artifacts"
         required: true
@@ -97,10 +102,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.commit_to_branch }}" != "true" ]; then
+            git checkout --detach HEAD
+          fi
           git add embyclient pyproject.toml UPSTREAM.json
           if ! git diff --cached --quiet; then
             git commit -m "Sync EmbyServerAPI ${{ steps.meta.outputs.pkg_version }} from Emby.SDK ${{ steps.meta.outputs.sdk_ref }}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            if [ "${{ inputs.commit_to_branch }}" == "true" ]; then
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
           fi
           git tag -f -a "${{ steps.meta.outputs.tag_name }}" -m "EmbyServerAPI ${{ steps.meta.outputs.pkg_version }} (Emby.SDK ${{ steps.meta.outputs.sdk_ref }})"
           git push origin "${{ steps.meta.outputs.tag_name }}"
