@@ -1,10 +1,10 @@
 {
   "source_repo": "https://github.com/MediaBrowser/Emby.SDK.git",
-  "sdk_ref": "4.11.0.4-Beta",
-  "sdk_commit": "8a04f8b66510b55cbd0b564b6dc713e5ef4ad5b9",
+  "sdk_ref": "4.11.0.5-Beta",
+  "sdk_commit": "a7ee5c25bbba513bf12629a0f2c8bbcf8294b60d",
   "sdk_path": "SampleCode/RestApi/Python",
-  "upstream_version": "4.11.0.4 Beta",
+  "upstream_version": "4.11.0.5 Beta",
   "source_package_dir": "embyclient",
   "package_name": "EmbyServerAPI",
-  "package_version": "4.11.0.4b0"
+  "package_version": "4.11.0.5b0"
 }
