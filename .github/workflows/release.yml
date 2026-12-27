@@ -1,0 +1,157 @@
+name: Build and Release EmbyServerAPI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      sdk_ref:
+        description: "MediaBrowser/Emby.SDK tag or branch (e.g. 4.9.1.90, 4.9.5.0, 4.10.2.0, 4.11.0.28-Beta)"
+        required: true
+        type: string
+      wrapper_rev:
+        description: "Optional post-release revision number for wrapper-only fixes (leave blank normally)"
+        required: false
+        type: string
+      publish_release:
+        description: "Commit, tag, and publish a GitHub Release with wheel artifacts"
+        required: true
+        default: true
+        type: boolean
+      publish_pypi:
+        description: "Also publish built packages to PyPI via Trusted Publishing"
+        required: true
+        default: true
+        type: boolean
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      pkg_version: ${{ steps.meta.outputs.pkg_version }}
+      tag_name: ${{ steps.meta.outputs.tag_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build and runtime dependencies (including urllib3 >= 2)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build "urllib3>=2.0" six certifi python-dateutil
+
+      - name: Fetch and patch from MediaBrowser/Emby.SDK (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/fetch_sdk.py "${{ inputs.sdk_ref }}"
+          if [ -n "${{ inputs.wrapper_rev }}" ]; then
+            python scripts/patch_client.py --wrapper-rev "${{ inputs.wrapper_rev }}"
+          else
+            python scripts/patch_client.py
+          fi
+
+      - name: Run smoke tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build wheel and sdist
+        run: |
+          rm -rf dist build *.egg-info
+          python -m build
+          ls -lh dist/
+
+      - name: Verify wheel installs cleanly in isolated venv
+        run: |
+          python -m venv /tmp/verify-venv
+          /tmp/verify-venv/bin/pip install --upgrade pip
+          /tmp/verify-venv/bin/pip install dist/*.whl
+          /tmp/verify-venv/bin/python -c "import embyclient; print('Installed EmbyServerAPI -> embyclient', embyclient.__version__, 'from SDK ref', embyclient.__emby_sdk_ref__)"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Resolve version metadata
+        id: meta
+        run: |
+          PKG_VERSION=$(python -c "import json; print(json.load(open('UPSTREAM.json'))['package_version'])")
+          SDK_REF=$(python -c "import json; print(json.load(open('UPSTREAM.json'))['sdk_ref'])")
+          SDK_COMMIT=$(python -c "import json; print(json.load(open('UPSTREAM.json'))['sdk_commit'])")
+          WHEEL_NAME=$(basename dist/*.whl)
+          echo "pkg_version=${PKG_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag_name=v${PKG_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "sdk_ref=${SDK_REF}" >> "$GITHUB_OUTPUT"
+          echo "sdk_commit=${SDK_COMMIT}" >> "$GITHUB_OUTPUT"
+          echo "wheel_name=${WHEEL_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and tag updated SDK build (manual dispatch)
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add embyclient pyproject.toml UPSTREAM.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync EmbyServerAPI ${{ steps.meta.outputs.pkg_version }} from Emby.SDK ${{ steps.meta.outputs.sdk_ref }}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          git tag -f -a "${{ steps.meta.outputs.tag_name }}" -m "EmbyServerAPI ${{ steps.meta.outputs.pkg_version }} (Emby.SDK ${{ steps.meta.outputs.sdk_ref }})"
+          git push origin "${{ steps.meta.outputs.tag_name }}"
+
+      - name: Create GitHub Release with wheel and sdist
+        if: github.event_name == 'push' || inputs.publish_release == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag_name }}"
+          WHEEL="${{ steps.meta.outputs.wheel_name }}"
+          NOTES=$(cat <<EOF
+          Automated build of \`EmbyServerAPI\` **${{ steps.meta.outputs.pkg_version }}** (provides \`import embyclient\`) from [MediaBrowser/Emby.SDK](https://github.com/MediaBrowser/Emby.SDK/tree/${{ steps.meta.outputs.sdk_ref }}) (\`${{ steps.meta.outputs.sdk_commit }}\`).
+
+          ### Install via PyPI
+          \`\`\`bash
+          pip install EmbyServerAPI==${{ steps.meta.outputs.pkg_version }}
+          \`\`\`
+
+          ### Install via GitHub Release wheel
+          \`\`\`bash
+          pip install https://github.com/${{ github.repository }}/releases/download/${TAG}/${WHEEL}
+          \`\`\`
+
+          ### Install via Git tag
+          \`\`\`bash
+          pip install "EmbyServerAPI @ git+https://github.com/${{ github.repository }}.git@${TAG}"
+          \`\`\`
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "EmbyServerAPI ${{ steps.meta.outputs.pkg_version }}" --notes "$NOTES"
+          fi
+
+  publish-pypi:
+    needs: build-and-release
+    if: github.event_name == 'push' || inputs.publish_pypi == true
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/EmbyServerAPI
+    permissions:
+      id-token: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "EmbyServerAPI"
+version = "4.9.1.90"
+description = "Python REST API client for Emby Media Server (packaged from MediaBrowser/Emby.SDK 4.9.1.90)"
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["emby", "rest", "api", "client", "media", "server"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Multimedia",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "urllib3>=1.15",
+    "six>=1.10",
+    "certifi",
+    "python-dateutil",
+]
+
+[project.urls]
+Homepage = "https://github.com/cscattaglia917/embyserverapi"
+Repository = "https://github.com/cscattaglia917/embyserverapi"
+PyPI = "https://pypi.org/project/EmbyServerAPI/"
+Upstream = "https://github.com/MediaBrowser/Emby.SDK"
+Documentation = "https://dev.emby.media/"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["embyclient*"]
+exclude = ["tests*", "scripts*"]
