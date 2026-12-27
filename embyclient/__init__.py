@@ -423,5 +423,5 @@ from embyclient.models.virtual_folder_info import VirtualFolderInfo
 from embyclient.models.wake_on_lan_info import WakeOnLanInfo
 
 # --- embyclient package version metadata ---
-__version__ = "4.11.0.1b0"
-__emby_sdk_ref__ = "4.11.0.1-Beta"
+__version__ = "4.11.0.3b0"
+__emby_sdk_ref__ = "4.11.0.3-Beta"
