@@ -161,6 +161,7 @@ from embyclient.models.encoding_context import EncodingContext
 from embyclient.models.entities_tv_series_order_info import EntitiesTVSeriesOrderInfo
 from embyclient.models.enums_ui_command_type import EnumsUICommandType
 from embyclient.models.enums_ui_view_type import EnumsUIViewType
+from embyclient.models.enums_ui_dialog_size import EnumsUiDialogSize
 from embyclient.models.extended_video_sub_types import ExtendedVideoSubTypes
 from embyclient.models.extended_video_types import ExtendedVideoTypes
 from embyclient.models.external_id_info import ExternalIdInfo
@@ -419,5 +420,5 @@ from embyclient.models.virtual_folder_info import VirtualFolderInfo
 from embyclient.models.wake_on_lan_info import WakeOnLanInfo
 
 # --- embyclient package version metadata ---
-__version__ = "4.11.0.11b0"
-__emby_sdk_ref__ = "4.11.0.11-Beta"
+__version__ = "4.11.0.12b0"
+__emby_sdk_ref__ = "4.11.0.12-Beta"
