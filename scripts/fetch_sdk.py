@@ -94,7 +94,7 @@ def fetch_sdk_python_client(
             )
 
         pkg_src: Path | None = None
-        for pkg_name in ("embyclient", "emby_client"):
+        for pkg_name in ("embyclient", "embyclient-python", "emby_client"):
             candidate_pkg = source_root / pkg_name
             if candidate_pkg.is_dir():
                 pkg_src = candidate_pkg
@@ -118,6 +118,20 @@ def fetch_sdk_python_client(
         if dest_pkg.exists():
             shutil.rmtree(dest_pkg)
         shutil.copytree(pkg_src, dest_pkg)
+
+        # Normalize legacy 4.8.x SDK layout (`embyclient-python/EmbyClient/Python` + `EmbyClient.Python/__init__.py`)
+        legacy_api_dir = dest_pkg / "EmbyClient" / "Python"
+        legacy_api_init_dir = dest_pkg / "EmbyClient.Python"
+        if legacy_api_dir.is_dir() and not (dest_pkg / "api").exists():
+            shutil.move(str(legacy_api_dir), str(dest_pkg / "api"))
+            if legacy_api_init_dir.is_dir():
+                init_src = legacy_api_init_dir / "__init__.py"
+                if init_src.is_file() and not (dest_pkg / "api" / "__init__.py").exists():
+                    shutil.copy2(init_src, dest_pkg / "api" / "__init__.py")
+                shutil.rmtree(legacy_api_init_dir)
+            legacy_parent = dest_pkg / "EmbyClient"
+            if legacy_parent.is_dir():
+                shutil.rmtree(legacy_parent)
 
         metadata = {
             "source_repo": sdk_url,

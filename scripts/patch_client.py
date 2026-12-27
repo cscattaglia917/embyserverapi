@@ -98,6 +98,25 @@ def to_pep440_version(raw_version: str, wrapper_rev: int | None = None) -> str:
     return version
 
 
+def normalize_legacy_package_imports(pkg_dir: Path) -> list[str]:
+    """Rewrite illegal legacy 4.8.x `embyclient-python` / `EmbyClient.Python` imports."""
+    rewritten_files = 0
+    for py_file in pkg_dir.rglob("*.py"):
+        text = py_file.read_text(encoding="utf-8")
+        updated = (
+            text.replace("embyclient-python.EmbyClient.Python", "embyclient.api")
+            .replace("embyclient-python", "embyclient")
+            .replace("EmbyClient.Python", "embyclient.api")
+        )
+        if updated != text:
+            py_file.write_text(updated, encoding="utf-8")
+            rewritten_files += 1
+
+    if rewritten_files:
+        return [f"legacy imports: normalized embyclient-python -> embyclient in {rewritten_files} files"]
+    return []
+
+
 def patch_rest_py(rest_path: Path) -> list[str]:
     """Patch urllib3 >= 2.0 header access and bytes body uploads in embyclient/rest.py."""
     content = rest_path.read_text(encoding="utf-8")
@@ -260,6 +279,7 @@ def patch_client(
     )
 
     applied: list[str] = []
+    applied.extend(normalize_legacy_package_imports(pkg_dir))
     applied.extend(patch_rest_py(pkg_dir / "rest.py"))
     applied.extend(patch_api_client_py(pkg_dir / "api_client.py"))
     applied.extend(patch_configuration_py(pkg_dir / "configuration.py"))

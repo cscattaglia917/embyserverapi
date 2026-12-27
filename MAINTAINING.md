@@ -10,6 +10,7 @@ Instead of running Swagger/OpenAPI Codegen manually, this repo pulls Emby's offi
 
 1. **`scripts/fetch_sdk.py <sdk_ref>`**
    * Sparse-clones `MediaBrowser/Emby.SDK` at the specified tag/branch.
+   * Supports both the current layout (`SampleCode/RestApi/Python/embyclient`, `4.9.1.80+`) and the legacy 4.8.x layout (`SampleCode/RestApi/Clients/Python/embyclient-python/EmbyClient/Python`, normalized into `embyclient/api`). *(Note: upstream `Emby.SDK` omitted pre-generated Python clients on tags `4.9.0.34-Beta` through `4.9.1.70`, including `4.9.0.70`.)*
    * Deletes the existing `embyclient/` directory completely (preventing stale files from ever carrying over) and copies in the fresh upstream `embyclient/` package.
    * Writes upstream provenance (`sdk_ref`, `sdk_commit`, `sdk_path`, `upstream_version`) into `UPSTREAM.json`.
 2. **`scripts/patch_client.py`** *(runs 100% offline & idempotently)*
