@@ -4,21 +4,30 @@ on:
   push:
     tags:
       - "v*"
+  schedule:
+    # Daily check at 06:23 UTC for new MediaBrowser/Emby.SDK stable & beta tags
+    - cron: "23 6 * * *"
   workflow_dispatch:
     inputs:
       sdk_ref:
-        description: "MediaBrowser/Emby.SDK tag or branch (e.g. 4.9.1.90, 4.9.5.0, 4.10.2.0, 4.11.0.28-Beta)"
+        description: "MediaBrowser/Emby.SDK tag (e.g. 4.10.3.0, 4.11.0.29-Beta) or 'auto' to check for all new releases"
         required: true
+        default: "auto"
         type: string
       wrapper_rev:
         description: "Optional post-release revision number for wrapper-only fixes (leave blank normally)"
         required: false
         type: string
-      commit_to_branch:
-        description: "Commit updated files to the branch (uncheck when backfilling older versions or releasing betas)"
+      target_branch:
+        description: "Branch to commit to ('auto' = master for stable, beta for pre-releases; 'detached' = tag only)"
         required: true
-        default: true
-        type: boolean
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - master
+          - beta
+          - detached
       publish_release:
         description: "Commit, tag, and publish a GitHub Release with wheel artifacts"
         required: true
@@ -30,17 +39,111 @@ on:
         default: true
         type: boolean
 
+concurrency:
+  group: ${{ github.event_name == 'push' && format('release-tag-{0}', github.ref) || 'release-sync' }}
+  cancel-in-progress: false
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      has_work: ${{ steps.discover.outputs.has_work }}
+      targets: ${{ steps.discover.outputs.targets }}
+    steps:
+      - name: Checkout repository (with full tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Determine release targets
+        id: discover
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_SDK_REF: ${{ inputs.sdk_ref }}
+          INPUT_WRAPPER_REV: ${{ inputs.wrapper_rev }}
+          INPUT_TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, subprocess, sys
+          sys.path.insert(0, "scripts")
+          from find_new_tags import find_missing_targets, is_beta_tag, list_local_tags, list_upstream_tags
+          from patch_client import to_pep440_version
+          from pathlib import Path
+
+          event = os.environ["EVENT_NAME"]
+          targets = []
+
+          if event == "push":
+              tag = os.environ["REF_NAME"]
+              is_pre = bool(re.search(r"(a|b|rc|dev)\d*$", tag, re.IGNORECASE))
+              targets = [{
+                  "mode": "tag",
+                  "sdk_ref": "",
+                  "pkg_version": tag.lstrip("vV"),
+                  "git_tag": tag,
+                  "is_prerelease": is_pre,
+                  "target_branch": "detached",
+                  "wrapper_rev": "",
+              }]
+          elif event == "schedule" or os.environ.get("INPUT_SDK_REF", "").strip().lower() == "auto":
+              upstream = list_upstream_tags()
+              existing = list_local_tags(Path("."))
+              targets = find_missing_targets(
+                  upstream,
+                  existing,
+                  min_stable="4.10.2.0",
+                  min_beta="4.11.0.1-Beta",
+                  include_betas=True,
+                  max_count=5,
+              )
+          else:
+              sdk_ref = os.environ["INPUT_SDK_REF"].strip()
+              wrapper_rev_raw = os.environ.get("INPUT_WRAPPER_REV", "").strip()
+              wrapper_rev = int(wrapper_rev_raw) if wrapper_rev_raw else None
+              pkg_version = to_pep440_version(sdk_ref, wrapper_rev=wrapper_rev)
+              is_pre = is_beta_tag(sdk_ref) or ("b" in pkg_version)
+              branch_choice = os.environ.get("INPUT_TARGET_BRANCH", "auto").strip()
+              if branch_choice == "auto":
+                  target_branch = "beta" if is_pre else "master"
+              else:
+                  target_branch = branch_choice
+              targets = [{
+                  "mode": "sync",
+                  "sdk_ref": sdk_ref,
+                  "pkg_version": pkg_version,
+                  "git_tag": f"v{pkg_version}",
+                  "is_prerelease": is_pre,
+                  "target_branch": target_branch,
+                  "wrapper_rev": wrapper_rev_raw,
+              }]
+
+          print(f"Discovered {len(targets)} target(s): {targets}", file=sys.stderr)
+          print(f"has_work={'true' if targets else 'false'}")
+          print(f"targets={json.dumps(targets, separators=(',', ':'))}")
+          PY
+
   build-and-release:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      pkg_version: ${{ steps.meta.outputs.pkg_version }}
-      tag_name: ${{ steps.meta.outputs.tag_name }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        target: ${{ fromJson(needs.plan.outputs.targets) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,12 +155,29 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install build "urllib3>=2.0" six certifi python-dateutil
 
-      - name: Fetch and patch from MediaBrowser/Emby.SDK (manual dispatch)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Prepare target branch (sync mode)
+        if: matrix.target.mode == 'sync'
         run: |
-          python scripts/fetch_sdk.py "${{ inputs.sdk_ref }}"
-          if [ -n "${{ inputs.wrapper_rev }}" ]; then
-            python scripts/patch_client.py --wrapper-rev "${{ inputs.wrapper_rev }}"
+          TARGET_BRANCH="${{ matrix.target.target_branch }}"
+          if [ "$TARGET_BRANCH" = "detached" ]; then
+            git checkout --detach origin/master
+          elif [ "$TARGET_BRANCH" = "beta" ]; then
+            if git show-ref --verify --quiet refs/remotes/origin/beta; then
+              git checkout -B beta origin/beta
+              git checkout origin/master -- scripts tests .github/workflows/release.yml
+            else
+              git checkout -B beta origin/master
+            fi
+          else
+            git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          fi
+
+      - name: Fetch and patch from MediaBrowser/Emby.SDK (sync mode)
+        if: matrix.target.mode == 'sync'
+        run: |
+          python scripts/fetch_sdk.py "${{ matrix.target.sdk_ref }}"
+          if [ -n "${{ matrix.target.wrapper_rev }}" ]; then
+            python scripts/patch_client.py --wrapper-rev "${{ matrix.target.wrapper_rev }}"
           else
             python scripts/patch_client.py
           fi
@@ -78,12 +198,6 @@ jobs:
           /tmp/verify-venv/bin/pip install dist/*.whl
           /tmp/verify-venv/bin/python -c "import embyclient; print('Installed EmbyServerAPI -> embyclient', embyclient.__version__, 'from SDK ref', embyclient.__emby_sdk_ref__)"
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-
       - name: Resolve version metadata
         id: meta
         run: |
@@ -91,37 +205,49 @@ jobs:
           SDK_REF=$(python -c "import json; print(json.load(open('UPSTREAM.json'))['sdk_ref'])")
           SDK_COMMIT=$(python -c "import json; print(json.load(open('UPSTREAM.json'))['sdk_commit'])")
           WHEEL_NAME=$(basename dist/*.whl)
+          IS_PRE="false"
+          if [[ "$PKG_VERSION" == *b* ]] || [[ "$PKG_VERSION" == *a* ]] || [[ "$PKG_VERSION" == *rc* ]] || [[ "$SDK_REF" == *[Bb]eta* ]]; then
+            IS_PRE="true"
+          fi
           echo "pkg_version=${PKG_VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag_name=v${PKG_VERSION}" >> "$GITHUB_OUTPUT"
           echo "sdk_ref=${SDK_REF}" >> "$GITHUB_OUTPUT"
           echo "sdk_commit=${SDK_COMMIT}" >> "$GITHUB_OUTPUT"
           echo "wheel_name=${WHEEL_NAME}" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
 
-      - name: Commit and tag updated SDK build (manual dispatch)
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ steps.meta.outputs.pkg_version }}
+          path: dist/
+
+      - name: Commit and tag updated SDK build (sync mode)
+        if: matrix.target.mode == 'sync' && (github.event_name == 'schedule' || inputs.publish_release == true)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ "${{ inputs.commit_to_branch }}" != "true" ]; then
-            git checkout --detach HEAD
-          fi
-          git add embyclient pyproject.toml UPSTREAM.json
+          git add embyclient pyproject.toml UPSTREAM.json scripts tests .github/workflows/release.yml
           if ! git diff --cached --quiet; then
             git commit -m "Sync EmbyServerAPI ${{ steps.meta.outputs.pkg_version }} from Emby.SDK ${{ steps.meta.outputs.sdk_ref }}"
-            if [ "${{ inputs.commit_to_branch }}" == "true" ]; then
-              git push origin "HEAD:${GITHUB_REF_NAME}"
+            if [ "${{ matrix.target.target_branch }}" != "detached" ]; then
+              git push origin "HEAD:${{ matrix.target.target_branch }}"
             fi
           fi
           git tag -f -a "${{ steps.meta.outputs.tag_name }}" -m "EmbyServerAPI ${{ steps.meta.outputs.pkg_version }} (Emby.SDK ${{ steps.meta.outputs.sdk_ref }})"
           git push origin "${{ steps.meta.outputs.tag_name }}"
 
       - name: Create GitHub Release with wheel and sdist
-        if: github.event_name == 'push' || inputs.publish_release == true
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_release == true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.meta.outputs.tag_name }}"
           WHEEL="${{ steps.meta.outputs.wheel_name }}"
+          PRE_FLAG=""
+          if [ "${{ steps.meta.outputs.is_prerelease }}" = "true" ]; then
+            PRE_FLAG="--prerelease"
+          fi
           NOTES=$(cat <<EOF
           Automated build of \`EmbyServerAPI\` **${{ steps.meta.outputs.pkg_version }}** (provides \`import embyclient\`) from [MediaBrowser/Emby.SDK](https://github.com/MediaBrowser/Emby.SDK/tree/${{ steps.meta.outputs.sdk_ref }}) (\`${{ steps.meta.outputs.sdk_commit }}\`).
 
@@ -144,12 +270,12 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
           else
-            gh release create "$TAG" dist/* --title "EmbyServerAPI ${{ steps.meta.outputs.pkg_version }}" --notes "$NOTES"
+            gh release create "$TAG" dist/* $PRE_FLAG --title "EmbyServerAPI ${{ steps.meta.outputs.pkg_version }}" --notes "$NOTES"
           fi
 
   publish-pypi:
-    needs: build-and-release
-    if: github.event_name == 'push' || inputs.publish_pypi == true
+    needs: [plan, build-and-release]
+    if: needs.plan.outputs.has_work == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish_pypi == true)
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -157,11 +283,14 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - name: Download build artifacts
+      - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: dist
+          pattern: dist-*
           path: dist/
+          merge-multiple: true
 
       - name: Publish to PyPI (Trusted Publishing)
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true

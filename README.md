@@ -22,7 +22,9 @@ Every build via `scripts/patch_client.py` applies these repeatable fixes:
 ```bash
 pip install EmbyServerAPI
 # Or pin a specific Emby Server version:
-pip install EmbyServerAPI==4.9.1.90
+pip install EmbyServerAPI==4.10.2.0
+# Or install the latest Emby Server beta pre-release:
+pip install --pre EmbyServerAPI
 ```
 
 ### Option B: From a GitHub Release Wheel

@@ -22,8 +22,11 @@ Instead of running Swagger/OpenAPI Codegen manually, this repo pulls Emby's offi
    * Generates a clean `pyproject.toml` packaging **only** `embyclient*` under distribution name `EmbyServerAPI`.
 3. **`tests/test_smoke.py`**
    * Runs `unittest` smoke tests verifying imports, version metadata, auth settings, `urllib3 >= 2.0` header handling, `_preload_content=False`, and `bytes` uploads.
-4. **`.github/workflows/release.yml`**
-   * Runs tests on Python 3.12 + `urllib3 >= 2.0`, builds `.whl` and `.tar.gz`, verifies installation in a fresh venv, creates a GitHub Release with attached build artifacts, and publishes to PyPI via OIDC Trusted Publishing.
+4. **`scripts/find_new_tags.py`**
+   * Queries `git ls-remote --tags https://github.com/MediaBrowser/Emby.SDK.git`, compares against local tags, filters against version floors (`--min-stable 4.10.2.0`, `--min-beta 4.11.0.1-Beta`), and emits sorted JSON release targets.
+5. **`.github/workflows/release.yml`**
+   * Runs automatically **daily at 06:23 UTC** (as well as on `v*` tag pushes and manual `workflow_dispatch`).
+   * Routes stable releases to `master` and beta pre-releases to the dedicated `beta` branch, marks beta GitHub Releases with `--prerelease`, runs tests on Python 3.12 + `urllib3 >= 2.0`, builds `.whl` and `.tar.gz`, verifies installation in a fresh venv, and publishes to PyPI via OIDC Trusted Publishing.
 
 ---
 
@@ -50,46 +53,48 @@ git ls-remote --tags https://github.com/MediaBrowser/Emby.SDK.git | awk -F/ '{pr
 
 ---
 
-## 3. Releasing a New Stable Version (Advancing `master`)
+## 3. Automated Daily Releases & Branch Model
 
-Always release newer stable versions in **ascending order** so `master` stays aligned with the latest stable Emby Server release.
+This repo mirrors `MediaBrowser/Emby.SDK`'s two-branch model:
+* **`master`**: tracks the latest **stable** Emby Server SDK release (`4.10.2.0`, `4.10.3.0`, …).
+* **`beta`**: tracks the latest **beta** Emby Server SDK pre-release (`4.11.0.1-Beta` → `4.11.0.28-Beta` → …).
 
-### Method A: GitHub Actions UI (Recommended — zero local setup)
-1. Open **Actions → Build and Release EmbyServerAPI → Run workflow** on branch `master`.
-2. Fill in the inputs:
-   * `sdk_ref`: target tag in `MediaBrowser/Emby.SDK` (e.g. `4.10.2.0`)
-   * `wrapper_rev`: leave blank
-   * `commit_to_branch`: **checked** (`true`)
-   * `publish_release`: **checked** (`true`)
-   * `publish_pypi`: **checked** (`true`)
-3. Click **Run workflow**. When finished, run `git pull` locally if you want your local `master` updated.
+`.github/workflows/release.yml` runs on a **daily schedule (`06:23 UTC`)** and automatically:
+1. Checks `MediaBrowser/Emby.SDK` for any new stable (`>= 4.10.2.0`) or beta (`>= 4.11.0.1-Beta`) tags not yet present in this repo (capped at 5 releases per run).
+2. Builds, patches, and smoke-tests each new release sequentially (`max-parallel: 1`).
+3. Commits stable releases to `master` and beta releases to `beta`, pushes the `v<version>` tag, publishes the GitHub Release (with `--prerelease` for betas), and uploads to PyPI.
 
-### Method B: Local CLI
-```bash
-git checkout master
-git pull origin master
-
-./build.sh 4.10.2.0
-
-git add embyclient pyproject.toml UPSTREAM.json
-git commit -m "Sync EmbyServerAPI 4.10.2.0 from Emby.SDK 4.10.2.0"
-git tag -a v4.10.2.0 -m "EmbyServerAPI 4.10.2.0 (Emby.SDK 4.10.2.0)"
-git push origin master v4.10.2.0
-```
-Pushing `v4.10.2.0` triggers `.github/workflows/release.yml` automatically.
+To trigger an immediate upstream check manually at any time, go to **Actions → Build and Release EmbyServerAPI → Run workflow** with `sdk_ref` set to **`auto`**.
 
 ---
 
-## 4. Backfilling Older Versions or Releasing Betas (Without Changing `master`)
-
-When releasing an **older** version (e.g. `4.8.11.0` when `master` is already at `4.10.2.0`) or a **beta** (`4.11.0.28-Beta`), do **not** commit it onto `master`. Instead, tag a detached commit so `master` stays at the latest stable release.
+## 4. Releasing Manually (Stable, Beta, or Backfills)
 
 ### Method A: GitHub Actions UI
-1. Open **Actions → Build and Release EmbyServerAPI → Run workflow** on `master`.
-2. Set `sdk_ref` (e.g. `4.8.11.0` or `4.11.0.28-Beta`).
-3. **Uncheck** `commit_to_branch` (`false`), keep `publish_release` and `publish_pypi` checked, and run.
+1. Open **Actions → Build and Release EmbyServerAPI → Run workflow** on branch `master`.
+2. Fill in the inputs:
+   * `sdk_ref`: target tag in `MediaBrowser/Emby.SDK` (e.g. `4.10.3.0`, `4.11.0.29-Beta`, or `auto`)
+   * `wrapper_rev`: leave blank
+   * `target_branch`: `auto` (`master` for stable, `beta` for pre-releases) or `detached` (when backfilling an older version without modifying `master`/`beta`)
+   * `publish_release` & `publish_pypi`: **checked** (`true`)
+3. Click **Run workflow**.
 
-### Method B: Local CLI
+### Method B: Local CLI (Advancing `master` or `beta`)
+```bash
+git checkout master   # or: git checkout beta
+git pull
+
+./build.sh 4.10.3.0
+
+git add embyclient pyproject.toml UPSTREAM.json
+git commit -m "Sync EmbyServerAPI 4.10.3.0 from Emby.SDK 4.10.3.0"
+git tag -a v4.10.3.0 -m "EmbyServerAPI 4.10.3.0 (Emby.SDK 4.10.3.0)"
+git push origin HEAD v4.10.3.0
+```
+
+> **Pushing multiple tags locally:** GitHub Actions ignores `push: tags` webhooks if you push more than 3 tags in a single `git push` command. When pushing multiple tags locally, push them one at a time in a loop (`for t in ...; do git push origin "$t"; done`).
+
+### Method C: Local Backfill Without Modifying `master` or `beta`
 ```bash
 git checkout --detach master
 
@@ -100,7 +105,6 @@ git commit -m "Release EmbyServerAPI 4.8.11.0 (Emby.SDK 4.8.11.0)"
 git tag -a v4.8.11.0 -m "EmbyServerAPI 4.8.11.0 (Emby.SDK 4.8.11.0)"
 git push origin v4.8.11.0
 
-# Return cleanly to master (the tag keeps the commit reachable)
 git checkout master
 ```
 
